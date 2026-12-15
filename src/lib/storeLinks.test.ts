@@ -16,14 +16,14 @@ describe('storeLinks', () => {
 
   it('links production to the storefront of each market, or only the chosen one', () => {
     expect(storeHomeLinks('production')).toEqual([
-      { country: 'BR', url: 'https://www.edenbowls.com.br/' },
-      { country: 'US', url: 'https://www.edenbowls.com/' },
+      { country: 'BR', url: 'https://edenbowls.com.br/' },
+      { country: 'US', url: 'https://edenbowls.com/' },
     ])
-    expect(storeHomeLinks('production', 'US')).toEqual([{ country: 'US', url: 'https://www.edenbowls.com/' }])
+    expect(storeHomeLinks('production', 'US')).toEqual([{ country: 'US', url: 'https://edenbowls.com/' }])
   })
 
   it('opens each storefront at its testimonials section', () => {
     expect(storeTestimonialsLinks('qa')).toEqual([{ country: null, url: 'https://qa.edenbowls.com/#depoimentos' }])
-    expect(storeTestimonialsLinks('production', 'BR')).toEqual([{ country: 'BR', url: 'https://www.edenbowls.com.br/#depoimentos' }])
+    expect(storeTestimonialsLinks('production', 'BR')).toEqual([{ country: 'BR', url: 'https://edenbowls.com.br/#depoimentos' }])
   })
 })

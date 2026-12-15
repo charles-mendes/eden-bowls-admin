@@ -1,0 +1,21 @@
+# Production admin panel (admin.edenbowls.com) on the same VPS as QA, in its own compose project.
+#
+#   cd /var/www/html/production/eden-bowls-admin
+#   docker compose --env-file .env -f docker-compose.production.yml up -d --build
+#
+# Copy .env.production.example to .env first. The public proxy (eden-bowls-backend/docker-compose.proxy.yml)
+# routes admin.edenbowls.com to 127.0.0.1:4176.
+name: eden-bowls-admin-prd
+
+services:
+  eden-bowls-admin:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      args:
+        VITE_ADMIN_API_BASE_URL: ${VITE_ADMIN_API_BASE_URL:-https://api.edenbowls.com/api/v1}
+        VITE_APP_BASE_PATH: ${VITE_APP_BASE_PATH:-/}
+    container_name: eden-bowls-admin-prd
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:${ADMIN_HTTP_PORT:-4176}:80"
