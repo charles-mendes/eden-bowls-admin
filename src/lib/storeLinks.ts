@@ -13,8 +13,8 @@ const LOCAL_HOSTS = new Set(['localhost', '127.0.0.1', '0.0.0.0', '::1', '[::1]'
 export const STORE_HOME_URLS = {
   local: 'http://localhost:5173/',
   qa: 'https://qa.edenbowls.com/',
-  productionBr: 'https://www.edenbowls.com.br/',
-  productionUs: 'https://www.edenbowls.com/',
+  productionBr: 'https://edenbowls.com.br/',
+  productionUs: 'https://edenbowls.com/',
 } as const
 
 // The anchor of the storefront home's testimonials section (TestimonialsSection in eden-bowls).

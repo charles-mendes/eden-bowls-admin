@@ -15,6 +15,7 @@ dist-ssr
 .env.*
 !.env.example
 !.env.qa.example
+!.env.production.example
 coverage
 playwright-report
 test-results
