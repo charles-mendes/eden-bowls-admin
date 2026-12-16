@@ -32,12 +32,10 @@ describe('formatPhone', () => {
   })
 })
 
-describe('US dry ice test environment switch', () => {
-  it('reads off when the API has none, and on only for true', () => {
-    expect(emptySettings().us.skip_dry_ice_in_test).toBe(false)
-    expect(mergeSettings(undefined).us.skip_dry_ice_in_test).toBe(false)
-    expect(mergeSettings({ us: { skip_dry_ice_in_test: true } } as never).us.skip_dry_ice_in_test).toBe(true)
-    expect(mergeSettings({ us: { skip_dry_ice_in_test: 1 } } as never).us.skip_dry_ice_in_test).toBe(false)
+describe('US dry ice test environment switch (removed)', () => {
+  // The save payload is picked field by field (ShippingPage), so a key an older API still returns is never sent back.
+  it('is not part of the default settings', () => {
+    expect(emptySettings().us).not.toHaveProperty('skip_dry_ice_in_test')
   })
 })
 
