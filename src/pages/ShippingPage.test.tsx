@@ -314,7 +314,7 @@ describe('ShippingPage', () => {
       // The settings response has no dry_ice_kg, so the field shows the value the API sets on deploy.
       const dryIce = screen.getByRole('spinbutton', { name: /Gelo seco por caixa/ })
       expect(dryIce).toHaveValue(0.5)
-      expect(screen.getByText(/Declarado à UPS como UN1845/)).toBeInTheDocument()
+      expect(screen.getByText(/nos serviços aéreos vai como UN1845/)).toBeInTheDocument()
 
       await user.clear(dryIce)
       await user.type(dryIce, '1.2')
@@ -352,27 +352,24 @@ describe('ShippingPage', () => {
       renderAuthedPage(<ShippingPage />, '/config/shipping?aba=regras', '/config/shipping')
 
       expect(await screen.findByRole('spinbutton', { name: /Gelo seco por caixa/ })).toBeDisabled()
-      expect(screen.getByRole('switch', { name: /Não declarar Gelo seco na UPS para testes/ })).toBeDisabled()
     })
 
-    it('Test environment switch: starts off, turned on it saves skip_dry_ice_in_test and keeps 0.5 kg', async () => {
+    it('Dry ice per box: no test environment switch, and the hint says Ground goes without the declaration', async () => {
       const user = userEvent.setup()
       seedAuth()
       const { calls } = installAdminFetchMock(adminUser, { shippingSettings: upsSettings })
       renderAuthedPage(<ShippingPage />, '/config/shipping?aba=regras', '/config/shipping')
 
       await user.click(await screen.findByRole('button', { name: 'EUA' }))
-      const toggle = await screen.findByRole('switch', { name: /Não declarar Gelo seco na UPS para testes/ })
-      expect(toggle).not.toBeChecked()
-      expect(screen.getByText(/Em produção o gelo seco é sempre declarado/)).toBeInTheDocument()
+      expect(await screen.findByRole('spinbutton', { name: /Gelo seco por caixa/ })).toHaveValue(0.5)
+      expect(screen.queryByRole('switch', { name: /Não declarar Gelo seco/ })).not.toBeInTheDocument()
+      expect(screen.getByText(/No UPS Ground não é declarado à UPS/)).toBeInTheDocument()
 
-      await user.click(toggle)
-      expect(toggle).toBeChecked()
-      expect(screen.getByRole('spinbutton', { name: /Gelo seco por caixa/ })).toHaveValue(0.5)
       await user.click(screen.getByRole('button', { name: 'Salvar regras dos EUA' }))
       await screen.findByText('Regras dos Estados Unidos salvas.')
-      const put = calls.find((call) => call.method === 'PUT' && call.path === '/api/v1/admin/shipping/settings')
-      expect(put?.body).toMatchObject({ us: { skip_dry_ice_in_test: true, package: { dry_ice_kg: 0.5 } } })
+      const put = calls.find((call) => call.method === 'PUT' && call.path === '/api/v1/admin/shipping/settings') as { body?: { us?: object } } | undefined
+      expect(put?.body?.us).toMatchObject({ package: { dry_ice_kg: 0.5 } })
+      expect(put?.body?.us).not.toHaveProperty('skip_dry_ice_in_test')
     })
   })
 

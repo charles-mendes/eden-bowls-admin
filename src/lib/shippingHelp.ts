@@ -77,14 +77,11 @@ export const SHIPPING_HELP = {
       'Por quê: a UPS cobra pelo maior entre o peso real e o peso calculado pelas medidas da caixa.',
     ],
     dryIce: [
-      'Quantos kg de gelo seco vão em cada caixa para manter a comida congelada.',
-      'A UPS exige a declaração: vai na etiqueta e na cotação como UN1845 (gelo seco). Também é somado ao peso das caixas de envio dos EUA.',
+      'Quantos kg de gelo seco vão em cada caixa para manter a comida congelada. É somado ao peso das caixas de envio dos EUA.',
+      'UPS Ground: não é declarado à UPS. Por terra, nos 48 estados contíguos, gelo seco não é regulado, e a UPS não oferece Ground para caixa com a declaração. Marque a caixa com "Dry Ice / Carbon Dioxide, Solid" e o peso líquido.',
+      'Serviços aéreos: vai na etiqueta e na cotação como UN1845 (gelo seco).',
+      'Alasca, Havaí, Porto Rico e Avalon (CA) só recebem gelo seco por aéreo: com só o Ground liberado, a loja recusa esses endereços.',
       'Permitido: de 0,1 a 2,5 kg por caixa, com uma casa decimal, e nunca mais que o peso da caixa.',
-    ],
-    skipDryIceInTest: [
-      'O ambiente de teste da UPS não cota UPS Ground para caixa com gelo seco. A UPS de produção cota.',
-      'Ligado: no local e no QA, a cotação, o simulador e a etiqueta vão para a UPS de teste sem a declaração de gelo seco. O peso do gelo seco continua somado às caixas.',
-      'Na UPS de produção não muda nada: o gelo seco é sempre declarado. O valor por caixa continua salvo.',
     ],
     transitDays: [
       'Maior número de dias úteis que a UPS pode levar até o cliente.',
